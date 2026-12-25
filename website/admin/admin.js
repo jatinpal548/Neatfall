@@ -36,7 +36,7 @@ async function ask({ code, key }, what, query = {}, again = 2) {
   let answer;
   try {
     answer = await fetch(`https://${code}.goatcounter.com/api/v0/stats/${what}?${new URLSearchParams(query)}`, { headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' } });
-  } catch { throw new Problem(`Couldn’t reach ${code}.goatcounter.com. Check the code and your internet connection.`); }
+  } catch { throw new Problem(`Couldn’t reach GoatCounter. If you use Brave or an ad blocker, turn it off for this page. Otherwise, check your internet connection.`); }
   if (answer.status === 429 && again) { await wait(1100); return ask({ code, key }, what, query, again - 1); }
   if (answer.status === 401) throw new Problem('GoatCounter didn’t accept that key. It may have been deleted or not fully copied.');
   if (answer.status === 403) throw new Problem('That key isn’t allowed to read the numbers. In GoatCounter, give it “Read statistics”.');
