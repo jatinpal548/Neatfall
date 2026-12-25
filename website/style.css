@@ -165,7 +165,8 @@ details p { padding: 0 24px 26px; }
 }
 @media (min-width: 600px) and (max-width: 900px) { .hero .word { max-width: max(190px, 100svh - 590px); } }
 
-.get p a, details p a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.hero .say .note { font-size: 16px; margin: 18px 0 0; }
+.hero .note a, .get p a, details p a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .get .sum { max-width: none; text-wrap: balance; }
 
 /* The credit: same two columns as the section above it. */

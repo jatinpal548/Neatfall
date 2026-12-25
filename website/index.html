@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neatfall: downloads that land neatly</title>
-  <meta name="description" content="A free Windows app that moves every finished download into the right folder, straight away. See it first, undo it any time.">
+  <title>Neatfall: free Windows app that sorts your Downloads folder</title>
+  <meta name="description" content="Free, open source Windows app that organizes your Downloads folder by file type as soon as a file finishes. See a preview first, undo any move.">
   <meta property="og:title" content="Neatfall: downloads that land neatly">
   <meta property="og:description" content="A free Windows app that moves every finished download into the right folder, straight away.">
   <meta property="og:url" content="https://jatinpal548.github.io/Neatfall/">
@@ -16,6 +16,7 @@
   <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="motion.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Neatfall","description":"Sorts finished downloads into folders by type.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","softwareVersion":"{{VERSION}}","license":"https://opensource.org/license/mit","url":"https://jatinpal548.github.io/Neatfall/","downloadUrl":"{{FILE}}","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the page</a>
@@ -32,6 +33,7 @@
           <div>
             <p>Neatfall is a free Windows app. It moves every finished download into the right folder, straight away.</p>
             <a class="button" href="{{FILE}}" data-goatcounter-click="download-top" data-goatcounter-title="Download button, top">Download for Windows</a>
+            <p class="note">Free and open source. {{SIZE}} MB, 64-bit Windows, no account. Windows may show a warning: <a href="#questions">here’s why</a>.</p>
           </div>
         </div>
       </div>
@@ -100,10 +102,12 @@
         <details open><summary>Will it touch the folders I already have?</summary><p>No. It only moves loose files sitting directly in Downloads. Folders, and everything inside them, stay exactly as they are.</p></details>
         <details><summary>What about files that are still downloading?</summary><p>They’re left alone until they finish. So are files that are open in another program.</p></details>
         <details><summary>Why does Windows warn me about the installer?</summary><p>Neatfall is new and its installer isn’t signed yet, so Windows may say it comes from an unknown publisher. Choose “More info”, then “Run anyway”. To check your copy first, compare it with the SHA-256 code beside the download button.</p></details>
+        <details><summary>Do antivirus scanners flag it?</summary><p>A few do. On December 25, 2026, 3 of the 70 scanners on VirusTotal flagged the version 0.2.0 installer: Arctic Wolf, SecureAge and Trapmine. We believe these are false alarms and are reporting them. GitHub builds the installer from the public code, so you can read exactly what goes into it.</p></details>
         <details><summary>Will “Show in folder” still work in my browser?</summary><p>Usually not, because the file has already moved. Click its name in Neatfall instead, and the right folder opens with the file selected. You can also set a wait in Settings.</p></details>
         <details><summary>How do I stop it?</summary><p>Pause it from the window or the tray icon, or quit it from the tray. Uninstall it like any other Windows app. Your sorted files stay where they are.</p></details>
         <details><summary>Is there a Mac or phone version?</summary><p>Not now. Neatfall is for Windows.</p></details>
         <details><summary>Does this website count visitors?</summary><p>Yes, without cookies and without knowing who you are. <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> counts visits and clicks on the download buttons. The Neatfall app itself sends nothing.</p></details>
+        <details id="privacy"><summary>What does Neatfall store about me?</summary><p>Your settings and a list of its own moves, so you can undo them. Both stay on your PC. This program will not transfer any information to other networked systems. If your PC doesn’t have Microsoft’s WebView2, which draws the window, the installer downloads it from Microsoft.</p></details>
       </div>
     </section>
 
@@ -114,6 +118,7 @@
           <a class="button" href="{{FILE}}" data-goatcounter-click="download-bottom" data-goatcounter-title="Download button, bottom">Download for Windows</a>
           <p>Version {{VERSION}}, {{SIZE}} MB, for 64-bit Windows. Free and open source: <a href="https://github.com/jatinpal548/Neatfall">see the code on GitHub</a>.</p>
           <p class="sum">SHA-256: {{SHA}}</p>
+          <p>Tried it? <a href="https://github.com/jatinpal548/Neatfall/issues/new">Tell us what to fix or add</a>.</p>
         </div>
       </div>
       <div class="word" aria-hidden="true">{{WORD}}</div>
