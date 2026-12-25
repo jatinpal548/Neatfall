@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://*.goatcounter.com https://api.github.com; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://*.goatcounter.com https://api.github.com; form-action 'none'; base-uri 'none'">
   <title>Neatfall numbers</title>
   <link rel="icon" href="../images/icon.svg">
   <link rel="stylesheet" href="admin.css">
@@ -19,33 +19,57 @@
         <button type="button" data-days="7">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="90">90 days</button>
       </div>
       <button type="button" id="refresh">Refresh</button>
-      <button type="button" id="leave">Disconnect</button>
+      <button type="button" id="leave">Sign out</button>
     </div>
   </header>
 
-  <main id="connect" hidden>
+  <main id="login" class="gate" hidden>
+    <div><h1>Sign in</h1><p>Visits, download clicks and where they came from.</p></div>
+    <form id="login-form">
+      <label for="id">ID</label>
+      <input id="id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="pass">Password</label>
+      <input id="pass" name="password" type="password" autocomplete="current-password" required>
+      <label class="tick"><input type="checkbox" id="stay">Stay signed in on this device</label>
+      <p class="error" id="login-error" role="alert"></p>
+      <div class="buttons"><button class="main" id="login-go">Sign in</button></div>
+    </form>
+  </main>
+
+  <main id="setup" class="gate" data-code="{{COUNTER}}" hidden>
     <div>
-      <h1>Connect your counter</h1>
-      <p>GoatCounter does the counting. This page reads the numbers from it and shows them here.</p>
+      <h1>Create your login</h1>
+      <p>You do this once. After that, your ID and password work on any device.</p>
       <ol>
-        <li>Create a free account at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noreferrer">goatcounter.com</a> and confirm your email.</li>
-        <li>There, open the menu with your name, choose API, and make a new key.</li>
-        <li>Allow only “Read statistics”, then paste the key here.</li>
+        <li>In GoatCounter, open the menu with your name, choose API, and make a key that allows only “Read statistics”.</li>
+        <li>Choose an ID and a long password here, and paste the key.</li>
+        <li>Copy the locked login this page makes, and add it to the website.</li>
       </ol>
+      <div class="buttons"><button type="button" id="sample">See an example</button></div>
     </div>
-    <form id="form">
-      <label for="code">Your GoatCounter code</label>
-      <div class="code"><input id="code" name="code" value="{{COUNTER}}" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="code-end"><span id="code-end">.goatcounter.com</span></div>
-      <label for="key">API key</label>
-      <input id="key" name="key" type="password" autocomplete="off" required aria-describedby="key-note">
-      <p id="key-note">The key is kept in this browser only and sent only to GoatCounter. Don’t connect on a shared computer.</p>
-      <p class="error" id="form-error" role="alert"></p>
-      <div class="buttons"><button class="main" id="go">Show my numbers</button><button type="button" id="sample">See an example</button></div>
+    <form id="setup-form">
+      <label for="new-id">ID</label>
+      <input id="new-id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="new-pass">Password</label>
+      <input id="new-pass" name="new-password" type="password" autocomplete="new-password" required aria-describedby="pass-note">
+      <p id="pass-note">At least 14 characters, and not one you use anywhere else. Four or five unrelated words work well.</p>
+      <label for="again">Password again</label>
+      <input id="again" name="again" type="password" autocomplete="new-password" required>
+      <label for="key">GoatCounter API key</label>
+      <input id="key" name="key" type="password" autocomplete="off" required>
+      <p class="error" id="setup-error" role="alert"></p>
+      <div class="buttons"><button class="main" id="setup-go">Create my login</button></div>
+      <div id="made" hidden>
+        <label for="locked">Your locked login</label>
+        <textarea id="locked" rows="5" readonly spellcheck="false" aria-describedby="locked-note"></textarea>
+        <p id="locked-note">Nobody can read your key from this without your ID and password. It goes in <b>website/admin/login.json</b>.</p>
+        <div class="buttons"><button type="button" class="main" id="copy">Copy</button></div>
+      </div>
     </form>
   </main>
 
   <main id="numbers" hidden>
-    <p class="example" id="example" hidden><b>Example numbers.</b> None of these are real. <button type="button" id="real">Connect your counter</button></p>
+    <p class="example" id="example" hidden><b>Example numbers.</b> None of these are real. <button type="button" id="real">Back</button></p>
     <p class="error" id="error" role="alert"></p>
     <section class="top" aria-live="polite">
       <div><h1 id="finding">Loading…</h1><p id="compare"></p></div>

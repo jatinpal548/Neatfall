@@ -1,4 +1,5 @@
-// The numbers page. It reads GoatCounter with a key kept in this browser, and GitHub's public counts.
+// The numbers page. login.json holds the GoatCounter key, locked with an ID and password.
+// Signing in unlocks it in the browser; the ID, password and key are never sent to this website.
 const $ = (id) => document.getElementById(id);
 const REPO = 'jatinpal548/Neatfall', SAVED = 'neatfall-numbers';
 const num = (n) => n.toLocaleString('en');
@@ -7,8 +8,28 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const nice = (day, long) => new Date(`${day}T12:00`).toLocaleDateString('en', { day: 'numeric', month: long ? 'long' : 'short', ...(long && { weekday: 'long' }) });
 const add = (parent, tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; parent.append(e); return e; };
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-const saved = () => { try { return JSON.parse(localStorage.getItem(SAVED)); } catch { return null; } };
-let link = saved(), example = false, days = 30, run = 0;
+const saved = () => { try { return JSON.parse(sessionStorage.getItem(SAVED) ?? localStorage.getItem(SAVED)); } catch { return null; } };
+const forget = () => { sessionStorage.removeItem(SAVED); localStorage.removeItem(SAVED); };
+let link = saved(), locked = null, setup = location.search === '?setup', example = location.search === '?example', days = 30, run = 0;
+
+// The lock: PBKDF2 makes each guess slow, AES-GCM refuses a wrong ID or password.
+const ROUNDS = 1_000_000;
+const pack = (bytes) => btoa(String.fromCharCode(...bytes)), unpack = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+async function lockKey(id, pass, salt, rounds, use) {
+  const words = new TextEncoder().encode(JSON.stringify([id.trim().toLowerCase(), pass.normalize('NFC')]));
+  const base = await crypto.subtle.importKey('raw', words, 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: rounds }, base, { name: 'AES-GCM', length: 256 }, false, [use]);
+}
+async function lock(id, pass, secret) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await lockKey(id, pass, salt, ROUNDS, 'encrypt'), new TextEncoder().encode(JSON.stringify(secret)));
+  return { rounds: ROUNDS, salt: pack(salt), iv: pack(iv), data: pack(new Uint8Array(data)) };
+}
+async function unlock(id, pass, box) {
+  const key = await lockKey(id, pass, unpack(box.salt), box.rounds, 'decrypt');
+  try { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unpack(box.iv) }, key, unpack(box.data)))); }
+  catch { return null; }
+}
 
 class Problem extends Error {}
 async function ask({ code, key }, what, query = {}, again = 2) {
@@ -17,7 +38,7 @@ async function ask({ code, key }, what, query = {}, again = 2) {
     answer = await fetch(`https://${code}.goatcounter.com/api/v0/stats/${what}?${new URLSearchParams(query)}`, { headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' } });
   } catch { throw new Problem(`Couldn’t reach ${code}.goatcounter.com. Check the code and your internet connection.`); }
   if (answer.status === 429 && again) { await wait(1100); return ask({ code, key }, what, query, again - 1); }
-  if (answer.status === 401) throw new Problem('GoatCounter didn’t accept that key. Copy it again and paste the whole key.');
+  if (answer.status === 401) throw new Problem('GoatCounter didn’t accept that key. It may have been deleted or not fully copied.');
   if (answer.status === 403) throw new Problem('That key isn’t allowed to read the numbers. In GoatCounter, give it “Read statistics”.');
   if (answer.status === 404 || answer.status === 400) throw new Problem(`GoatCounter has no counter called “${code}”, or it couldn’t answer.`);
   if (!answer.ok) throw new Problem(`GoatCounter had a problem (${answer.status}). Try again in a minute.`);
@@ -138,8 +159,8 @@ function drawGithub({ versions, stars }) {
 }
 
 function view() {
-  const on = !!link || example;
-  $('connect').hidden = on; $('numbers').hidden = !on; $('tools').hidden = !on;
+  const making = !example && (setup || (!link && !locked)), on = !making && (!!link || example);
+  $('setup').hidden = !making; $('login').hidden = making || on; $('numbers').hidden = !on; $('tools').hidden = !on;
   $('example').hidden = !example; $('refresh').hidden = $('leave').hidden = example;
 }
 async function load() {
@@ -159,25 +180,48 @@ async function load() {
   } finally { if (mine === run) { $('numbers').classList.remove('busy'); $('refresh').disabled = false; } }
 }
 
-$('form').addEventListener('submit', async (e) => {
+$('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const code = $('code').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, ''), key = $('key').value.trim();
-  if (!/^[a-z0-9-]+$/.test(code)) { $('form-error').textContent = 'The code is the first part of your goatcounter.com address, using letters, numbers and dashes.'; $('code').focus(); return; }
-  $('go').disabled = true; $('form-error').textContent = '';
+  $('login-go').disabled = true; $('login-error').textContent = '';
+  try {
+    const found = await unlock($('id').value, $('pass').value, locked);
+    if (!found) { $('login-error').textContent = 'Wrong ID or password.'; $('pass').select(); return; }
+    forget(); ($('stay').checked ? localStorage : sessionStorage).setItem(SAVED, JSON.stringify(found));
+    link = found; $('login-form').reset(); load();
+  } catch (error) { console.error(error); $('login-error').textContent = 'Signing in didn’t work. Reload the page and try again.'; }
+  finally { $('login-go').disabled = false; }
+});
+$('setup-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = $('new-id').value.trim(), pass = $('new-pass').value, key = $('key').value.trim(), code = $('setup').dataset.code;
+  const stop = (text, field) => { $('setup-error').textContent = text; $(field).focus(); };
+  $('made').hidden = true; $('setup-error').textContent = '';
+  if (!id) return stop('Choose an ID.', 'new-id');
+  if (pass.length < 14 || new Set(pass).size < 6) return stop('That password is too easy to guess. Use at least 14 characters, such as four or five unrelated words.', 'new-pass');
+  if (pass.toLowerCase().includes(id.toLowerCase())) return stop('Don’t put your ID in your password.', 'new-pass');
+  if (pass !== $('again').value) return stop('The two passwords aren’t the same.', 'again');
+  $('setup-go').disabled = true;
   try {
     await ask({ code, key }, 'total', period(1).query);
-    link = { code, key }; localStorage.setItem(SAVED, JSON.stringify(link)); $('key').value = ''; load();
-  } catch (error) { $('form-error').textContent = error instanceof Problem ? error.message : 'That didn’t work. Try again.'; }
-  finally { $('go').disabled = false; }
+    $('locked').value = JSON.stringify(await lock(id, pass, { code, key }));
+    for (const field of ['new-pass', 'again', 'key']) $(field).value = '';
+    $('made').hidden = false; $('locked').focus(); $('locked').select();
+  } catch (error) { if (!(error instanceof Problem)) console.error(error); $('setup-error').textContent = error instanceof Problem ? error.message : 'That didn’t work. Try again.'; }
+  finally { $('setup-go').disabled = false; }
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('locked').value); $('copy').textContent = 'Copied'; setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000); }
+  catch { $('locked').focus(); $('locked').select(); }
 });
 $('sample').addEventListener('click', () => { example = true; load(); });
-$('real').addEventListener('click', () => { example = false; run++; view(); $('code').focus(); });
+$('real').addEventListener('click', () => { example = false; run++; if (link && !setup) load(); else view(); });
 $('refresh').addEventListener('click', load);
-$('leave').addEventListener('click', () => { link = null; run++; localStorage.removeItem(SAVED); view(); $('code').focus(); });
+$('leave').addEventListener('click', () => { link = null; run++; forget(); view(); $('id').focus(); });
 for (const b of document.querySelectorAll('[data-days]')) b.addEventListener('click', () => {
   days = +b.dataset.days;
   for (const other of document.querySelectorAll('[data-days]')) other.setAttribute('aria-pressed', other === b);
   load();
 });
-if (location.search === '?example') example = true;
-if (link || example) load(); else view();
+// Someone already signed in, or looking at the example, doesn't wait for this.
+if (example || (link && !setup)) load();
+fetch('login.json', { cache: 'no-cache' }).then((answer) => answer.json()).then((box) => { locked = box; }, () => {}).then(() => { if (!(example || (link && !setup))) view(); });
