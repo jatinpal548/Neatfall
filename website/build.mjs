@@ -5,7 +5,7 @@ const out = 'website/dist';
 // The website's GoatCounter code: the first part of its goatcounter.com address.
 const counter = 'jatin-pal';
 rmSync(out, { recursive: true, force: true });
-mkdirSync(`${out}/download`, { recursive: true });
+mkdirSync(out, { recursive: true });
 const copy = (from, to) => cpSync(from, `${out}/${to}`, { recursive: true });
 copy('website/style.css', 'style.css'); copy('website/main.js', 'main.js'); copy('website/motion.js', 'motion.js');
 copy('website/images', 'images'); copy('website/admin', 'admin');
@@ -15,10 +15,10 @@ for (const f of ['archivo-latin-wdth-normal.woff2', 'anek-devanagari-devanagari-
 for (const f of ['gsap.min.js', 'ScrollTrigger.min.js']) copy(`node_modules/gsap/dist/${f}`, `vendor/${f}`);
 
 // The installer for the current version, so the page can never offer an old one.
+// Visitors get it from GitHub Releases; it's read here only for its size and SHA-256.
 const { version } = JSON.parse(readFileSync('app/tauri.conf.json'));
 const name = `Neatfall_${version}_x64-setup.exe`;
 const installer = readFileSync(`target/release/bundle/nsis/${name}`);
-writeFileSync(`${out}/download/${name}`, installer);
 
 // The app's own list of file types.
 const source = readFileSync('engine/src/config.rs', 'utf8');
@@ -48,7 +48,7 @@ const draw = (each, few) => {
   return lines.join('');
 };
 const fill = {
-  WORD: word, CASE: draw(4), TRY: draw(2, true), VERSION: version, FILE: `download/${name}`, COUNTER: counter,
+  WORD: word, CASE: draw(4), TRY: draw(2, true), VERSION: version, FILE: `https://github.com/jatinpal548/Neatfall/releases/download/v${version}/${name}`, COUNTER: counter,
   SIZE: (installer.length / 1e6).toFixed(1), SHA: createHash('sha256').update(installer).digest('hex'),
 };
 for (const page of ['index.html', 'admin/index.html']) writeFileSync(`${out}/${page}`, readFileSync(`website/${page}`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => {

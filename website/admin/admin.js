@@ -155,7 +155,7 @@ function draw(data) {
 }
 function drawGithub({ versions, stars }) {
   rows('github', versions, undefined, 'No downloads yet.');
-  $('github-note').textContent = `${many(stars, 'star')}. These are all-time numbers for the GitHub page only, and include one each time the website is updated.`;
+  $('github-note').textContent = `${many(stars, 'star')}. These are all-time downloads, from the website and GitHub together. They include one each time the website is updated. Website downloads before 26 December 2026 aren’t included.`;
 }
 
 function view() {
