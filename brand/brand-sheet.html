@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Neatfall brand sheet</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("../app/ui/fonts/archivo-latin-wdth-normal.woff2"); }
+  @font-face { font-family: "Anek Devanagari"; font-weight: 100 800; src: url("../app/ui/fonts/anek-devanagari-devanagari-wght-normal.woff2"); unicode-range: U+0900-097F, U+200C-200D; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; font: 400 20px/1.45 var(--font); color: #141b17; background: #eef2ec; }
+  section { padding: 90px 64px; }
+  h2 { font: 800 44px/1.05 var(--font); font-stretch: 75%; margin-bottom: 14px; }
+  p { max-width: 34em; }
+  img { display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .sage { background: #9fb6a8; } .ink { background: #141b17; color: #e4ebe4; } .red { background: #c8103e; color: #fff; }
+  .sizes { display: flex; align-items: flex-end; gap: 28px; margin-top: 34px; }
+  .colours { display: grid; grid-template-columns: 6fr 5fr 4fr 1fr; padding: 0; height: 420px; }
+  .colours div { padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .colours b { font: 800 34px/1.1 var(--font); font-stretch: 75%; }
+  .huge { font: 900 330px/.8 var(--font); font-stretch: 62%; letter-spacing: -.01em; }
+  .fall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #141b17; padding: 6px; }
+  .fall div { background: #9fb6a8; height: 250px; display: flex; align-items: flex-end; gap: 4px; padding: 8px; }
+  .b { font: 900 62px/1 var(--font); font-stretch: 62%; background: #141b17; color: #e4ebe4; padding: 5px 13px 14px; }
+  .m { background: #c8103e; color: #fff; }
+</style>
+<section class="sage" style="padding:110px 64px 80px">
+  <img src="logo/logo.svg" width="1472" alt="Neatfall">
+  <div class="two" style="margin-top:64px;align-items:start">
+    <h2>Downloads that land neatly.</h2>
+    <p>Printers kept their metal letters, called sorts, in a type case: one box for each letter. Neatfall is a type case for your downloads. Every file is a block, and every folder is a box.</p>
+  </div>
+</section>
+<section class="two">
+  <div>
+    <h2>One block, falling into line</h2>
+    <p>The “f” is the file that is still arriving. The notch in each foot is the nick. Printers lined the nicks up to see that a row was set straight.</p>
+    <div class="sizes"><img src="icons/icon-256.png" width="200" alt=""><img src="icons/icon-64.png" alt=""><img src="icons/icon-32.png" alt=""><img src="icons/icon-24.png" alt=""><img src="icons/icon-16.png" alt=""></div>
+  </div>
+  <div style="display:grid;gap:6px">
+    <div class="ink" style="padding:40px"><img src="logo/logo-light.svg" width="420" alt=""></div>
+    <div style="padding:40px;background:#fff"><img src="logo/logo-one-colour.svg" width="420" alt=""></div>
+  </div>
+</section>
+<section class="colours">
+  <div class="sage"><b>Sage</b>#9FB6A8<br>Boxes and large areas</div>
+  <div class="ink"><b>Ink</b>#141B17<br>Type, blocks, frames</div>
+  <div><b>Paper</b>#EEF2EC<br>The page</div>
+  <div class="red"><b>Red</b>#C8103E</div>
+</section>
+<section class="sage">
+  <h2>Red means moving</h2>
+  <p>A block drops, touches down, straightens, and turns to ink. The app icon is red for the same reason: it is a file on its way.</p>
+  <div class="fall" style="margin-top:36px">
+    <div><span class="b">pdf</span><span class="b m" style="transform:translateY(-118px) rotate(-14deg)">mp4</span></div>
+    <div><span class="b">pdf</span><span class="b m" style="transform:rotate(-7deg)">mp4</span></div>
+    <div><span class="b">pdf</span><span class="b m">mp4</span></div>
+    <div><span class="b">pdf</span><span class="b">mp4</span></div>
+  </div>
+</section>
+<section>
+  <div class="huge">Archivo</div>
+  <div class="two" style="margin-top:56px;align-items:start">
+    <div><h2>One family, three widths</h2><p>Black at its narrowest for blocks. Extra bold and condensed for headings. Normal width for everything you read.</p></div>
+    <p>Moved holiday-video.mp4 to Videos.<br>12 files will move. Untick any you want to leave alone.<br>परीक्षा फॉर्म.pdf is set in Anek Devanagari.</p>
+  </div>
+</section>
+<section class="ink">
+  <h2>In use</h2>
+  <div class="two" style="gap:24px;margin-top:36px;align-items:start"><img src="screen-welcome.png" width="724" alt="First launch"><img src="screen-home.png" width="724" alt="The case"></div>
+</section>
+</html>

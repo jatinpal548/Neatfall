@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neatfall: downloads that land neatly</title>
+  <meta name="description" content="A free Windows app that moves every finished download into the right folder, straight away. See it first, undo it any time.">
+  <meta property="og:title" content="Neatfall: downloads that land neatly">
+  <meta property="og:description" content="A free Windows app that moves every finished download into the right folder, straight away.">
+  <meta property="og:url" content="https://jatinpal548.github.io/Neatfall/">
+  <meta property="og:image" content="https://jatinpal548.github.io/Neatfall/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jatinpal548.github.io/Neatfall/">
+  <meta name="theme-color" content="#9fb6a8">
+  <link rel="icon" href="images/icon.svg">
+  <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="stage">
+        <nav aria-label="Page">
+          <a href="#try">Try it</a><a href="#promises">What it does</a><a href="#questions">Questions</a><a href="#download">Download</a>
+        </nav>
+        <div class="word" role="img" aria-label="Neatfall">{{WORD}}</div>
+        <div class="say">
+          <h1 id="title">Downloads that land neatly.</h1>
+          <div>
+            <p>Neatfall is a free Windows app. It moves every finished download into the right folder, straight away.</p>
+            <a class="button" href="{{FILE}}" download>Download for Windows</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sorting" aria-label="How your Downloads folder changes">
+      <div class="stage">
+        <div class="titles">
+          <h2 class="before" aria-hidden="true">Your Downloads folder, most days</h2>
+          <h2 class="after">The same files, with Neatfall</h2>
+        </div>
+        <div class="case" id="case" aria-hidden="true"><span class="frame"></span>{{CASE}}</div>
+        <div class="flood"></div>
+      </div>
+      <div class="speed">
+        <h2 aria-label="45 milliseconds"><span class="big" aria-hidden="true"><i>4</i><i>5</i><i>ms</i></span></h2>
+        <p>That’s the usual wait between a download finishing and Neatfall putting it away. You’ll never see the mess.</p>
+        <small>Typical of 16 downloads in Edge and Chrome on one Windows 11 PC. Files from programs that don’t mark their downloads take about a second.</small>
+      </div>
+    </section>
+
+    <section class="try" id="try" aria-labelledby="try-title">
+      <div>
+        <h2 id="try-title">Try it with a file name</h2>
+        <p>This uses the same list of file types as the app.</p>
+        <form id="drop">
+          <label for="name">File name</label>
+          <div><input id="name" type="text" value="holiday-video.mp4" autocomplete="off" spellcheck="false" maxlength="80"><button class="button">Drop it</button></div>
+        </form>
+        <div class="samples" id="samples">
+          <button type="button">electricity-bill.pdf</button><button type="button">setup.exe</button><button type="button">IMG_2041.heic</button><button type="button">परीक्षा फॉर्म.pdf</button><button type="button">song.mp3</button><button type="button">assets.zip</button>
+        </div>
+        <p id="answer" role="status">Type a name, or pick one, and it drops into its folder.</p>
+      </div>
+      <div class="case small" id="try-case" aria-hidden="true">{{TRY}}</div>
+    </section>
+
+    <section class="promises" id="promises" aria-label="What it does">
+      <div class="track">
+        <article class="sage">
+          <div><h2>See it first</h2><p>Nothing moves until you’ve seen the whole list and agreed. Untick anything you want left alone.</p></div>
+          <img src="images/preview.webp" width="1488" height="1202" loading="lazy" alt="Neatfall’s first screen: a pile of files, and a list showing which folder each one will go to.">
+        </article>
+        <article class="ink undo">
+          <div><h2>Undo any move</h2><p>One click puts a file back where it was, and it stays there. Neatfall won’t move it again.</p></div>
+          <img src="images/home-dark.webp" width="1488" height="1202" loading="lazy" alt="Neatfall’s main window in dark mode: a case of folders above a list of recent moves, each with an Undo button.">
+        </article>
+        <article class="paper twice">
+          <div><h2>Nothing is lost</h2><p>Neatfall never deletes and never overwrites. If a name is taken, the new file gets a number.</p></div>
+          <div class="names" aria-hidden="true"><b>report.pdf</b><b class="late">report (1).pdf</b></div>
+        </article>
+        <article class="sage">
+          <div><h2>Make it yours</h2><p>Rename folders, change what goes where, or sort by words. Files named “resume” can go to Career.</p></div>
+          <img src="images/settings.webp" width="1488" height="1202" loading="lazy" alt="Neatfall’s settings: folders with their file endings, and a rule that sends files with resume or cv in the name to Career.">
+        </article>
+        <article class="ink private">
+          <div><h2>It stays on your PC</h2><p>No account, no tracking, no ads. Neatfall never goes online, so nobody else sees what you download.</p></div>
+          <div class="names" aria-hidden="true"><b>bank-statement.pdf</b><b>salary-slip.pdf</b><b>passport-scan.jpg</b></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="questions" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Fair questions</h2>
+      <div>
+        <details open><summary>Will it touch the folders I already have?</summary><p>No. It only moves loose files sitting directly in Downloads. Folders, and everything inside them, stay exactly as they are.</p></details>
+        <details><summary>What about files that are still downloading?</summary><p>They’re left alone until they finish. So are files that are open in another program.</p></details>
+        <details><summary>Why does Windows warn me about the installer?</summary><p>Neatfall is new and its installer isn’t signed yet, so Windows may say it comes from an unknown publisher. Choose “More info”, then “Run anyway”. To check your copy first, compare it with the SHA-256 code beside the download button.</p></details>
+        <details><summary>Will “Show in folder” still work in my browser?</summary><p>Usually not, because the file has already moved. Click its name in Neatfall instead, and the right folder opens with the file selected. You can also set a wait in Settings.</p></details>
+        <details><summary>How do I stop it?</summary><p>Pause it from the window or the tray icon, or quit it from the tray. Uninstall it like any other Windows app. Your sorted files stay where they are.</p></details>
+        <details><summary>Is there a Mac or phone version?</summary><p>Not now. Neatfall is for Windows.</p></details>
+      </div>
+    </section>
+
+    <section class="get" id="download" aria-labelledby="get-title">
+      <div class="say">
+        <h2 id="get-title">Clear your Downloads today</h2>
+        <div>
+          <a class="button" href="{{FILE}}" download>Download for Windows</a>
+          <p>Version {{VERSION}}, {{SIZE}} MB, for 64-bit Windows. Free and open source: <a href="https://github.com/jatinpal548/Neatfall">see the code on GitHub</a>.</p>
+          <p class="sum">SHA-256: {{SHA}}</p>
+        </div>
+      </div>
+      <div class="word" aria-hidden="true">{{WORD}}</div>
+    </section>
+  </main>
+
+  <footer class="by">
+    <p>Built by</p>
+    <svg viewBox="0 0 1182 125" role="img" aria-label="The3rdFloor Co."><image href="images/the3rdfloor-letters.png" width="1182" height="125"/><circle cx="420" cy="59.5" r="15.25"/><circle cx="596" cy="64.5" r="15.25"/><circle cx="909.5" cy="59.5" r="15.5"/><circle cx="1164.5" cy="105.5" r="16.5"/></svg>
+  </footer>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="types.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

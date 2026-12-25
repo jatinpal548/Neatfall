@@ -1,0 +1,82 @@
+# Every change is tested. On main, GitHub also builds the installer when the version
+# in app/tauri.conf.json is new, publishes it as a release, and updates the website.
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo test --locked -p neatfall-engine
+
+  installer:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        run: |
+          version=$(node -p "require('./app/tauri.conf.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          found=$(gh release list --limit 200 --json tagName --jq ".[] | select(.tagName == \"v$version\") | .tagName")
+          if [ -z "$found" ]; then echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.new
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - if: steps.check.outputs.new
+        run: npm ci && npm run build
+      - if: steps.check.outputs.new
+        run: |
+          version='${{ steps.check.outputs.version }}'
+          file="target/release/bundle/nsis/Neatfall_${version}_x64-setup.exe"
+          printf 'SHA-256: %s\n' "$(sha256sum "$file" | cut -d' ' -f1)" > notes.txt
+          gh release create "v$version" "$file" --target "$GITHUB_SHA" --title "Neatfall $version" --notes-file notes.txt
+
+  website:
+    needs: installer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Use the released installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./app/tauri.conf.json').version")
+          gh release download "v$version" --pattern "Neatfall_${version}_x64-setup.exe" --dir target/release/bundle/nsis
+      - run: npm ci && npm run site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

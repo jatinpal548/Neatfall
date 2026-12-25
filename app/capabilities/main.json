@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "The window may only call Neatfall's own commands and hear its events.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

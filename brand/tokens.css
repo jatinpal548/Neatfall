@@ -1,0 +1,50 @@
+/* Neatfall design tokens. The app and the website both use this file. */
+:root {
+  --ink: #141b17;
+  --sage: #9fb6a8;
+  --red: #c8103e; /* The block that is moving, and the app icon. */
+  --paper: #eef2ec;
+  --white: #ffffff;
+
+  --page: var(--paper);
+  --tone: #d9e1d9; /* One step from the page: buttons, bars. */
+  --field: var(--white);
+  --field-edge: #6b7b72;
+  --text: var(--ink);
+  --text-quiet: #47564d;
+  --button: var(--ink);
+  --button-text: var(--white);
+  --danger: #a50d33;
+
+  /* The type case: a dark frame, coloured boxes, blocks of type. */
+  --frame: var(--ink);
+  --box: var(--sage);
+  --box-hover: #b3c7ba;
+  --box-text: var(--ink);
+  --block: var(--ink);
+  --block-face: #e4ebe4;
+
+  --font: "Archivo", "Anek Devanagari", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --land: 520ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #141b17;
+    --tone: #2a352f;
+    --field: #0c110e;
+    --field-edge: #7f9287;
+    --text: #e4ebe4;
+    --text-quiet: #a9b9af;
+    --button: var(--sage);
+    --button-text: var(--ink);
+    --danger: #ff9db0;
+
+    --frame: #070a08;
+    --box: #2a352f;
+    --box-hover: #37453d;
+    --box-text: #e4ebe4;
+    --block: var(--sage);
+    --block-face: var(--ink);
+  }
+}

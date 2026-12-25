@@ -1,0 +1,15 @@
+{
+  "name": "neatfall",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "brand": "node brand/copy-to-app.mjs",
+    "dev": "npm run brand && tauri dev",
+    "site": "node website/build.mjs",
+    "build": "npm run brand && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "gsap": "^3.15.1"
+  }
+}

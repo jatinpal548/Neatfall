@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neatfall</title>
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <p id="message" role="status" hidden></p>
+
+  <!-- First launch, and after changing folder -->
+  <main id="welcome" hidden>
+    <header class="spill">
+      <div>
+        <picture>
+          <source srcset="brand/logo-light.svg" media="(prefers-color-scheme: dark)">
+          <img src="brand/logo.svg" alt="Neatfall">
+        </picture>
+        <div id="pile" aria-hidden="true"></div>
+      </div>
+      <h1 id="welcome-title" tabindex="-1"></h1>
+      <p id="welcome-text"></p>
+    </header>
+    <div class="scroll">
+      <ul id="choices" class="rows"></ul>
+    </div>
+    <footer>
+      <label class="check"><input type="checkbox" id="welcome-autostart" checked> Start with Windows</label>
+      <button id="begin" class="main"></button>
+    </footer>
+  </main>
+
+  <main id="home" hidden>
+    <header class="top">
+      <div>
+        <h1 id="home-title" tabindex="-1"></h1>
+        <p id="home-text"></p>
+      </div>
+      <div class="actions">
+        <button id="pause"></button>
+        <button id="open-folder">Open folder</button>
+        <button id="open-settings">Settings</button>
+      </div>
+    </header>
+    <div class="scroll">
+      <ul id="problems" hidden></ul>
+      <div id="case"></div>
+      <div id="moves"></div>
+    </div>
+  </main>
+
+  <main id="settings" hidden>
+    <header class="top">
+      <h1 tabindex="-1">Settings</h1>
+      <div class="actions"><button id="close-settings">Back</button></div>
+    </header>
+    <form id="form" class="scroll" novalidate>
+      <section>
+        <h2>General</h2>
+        <div class="setting">
+          <div><b>Folder to sort</b><span id="folder" class="quiet"></span></div>
+          <button type="button" id="change-folder">Change</button>
+        </div>
+        <label class="setting">
+          <span><b>Wait before moving</b><span class="quiet">A wait gives you time to open a file from the browser first.</span></span>
+          <select id="settle"></select>
+        </label>
+        <label class="setting">
+          <span><b>Start with Windows</b><span class="quiet">Opens quietly in the tray.</span></span>
+          <input type="checkbox" id="autostart">
+        </label>
+      </section>
+
+      <section>
+        <h2>File types</h2>
+        <p class="quiet">New downloads with these endings go to each folder. Files already sorted stay where they are.</p>
+        <div class="pair heads" aria-hidden="true"><span>Folder</span><span>File endings</span></div>
+        <div id="categories"></div>
+        <div class="setting">
+          <button type="button" id="add-category">Add folder</button>
+          <button type="button" id="defaults" class="link">Restore the original list</button>
+        </div>
+        <label class="setting">
+          <b>Everything else goes to</b>
+          <input id="fallback" type="text" spellcheck="false" autocomplete="off">
+        </label>
+      </section>
+
+      <section>
+        <h2>Words in the name</h2>
+        <p class="quiet">Checked before the file type. For example, files named “resume” or “cv” can go to Career.</p>
+        <div class="pair heads" aria-hidden="true"><span>Folder</span><span>Words, separated by commas</span></div>
+        <div id="rules"></div>
+        <div class="setting"><button type="button" id="add-rule">Add words</button></div>
+      </section>
+    </form>
+    <footer>
+      <p id="form-error" role="alert"></p>
+      <button id="save" class="main">Save changes</button>
+    </footer>
+  </main>
+</body>
+</html>
