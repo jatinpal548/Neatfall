@@ -49,7 +49,8 @@ Settings and undo history are kept in `%LOCALAPPDATA%\app.neatfall.desktop`.
 ## Licence
 
 MIT. The Archivo and Anek Devanagari fonts in `app/ui/fonts` use the SIL Open Font
-License. The website uses [GSAP](https://gsap.com) under its own standard licence.
+License. The website uses [GSAP](https://gsap.com) under its own standard licence and
+[GoatCounter](https://www.goatcounter.com)’s counting script under the ISC licence.
 The3rdFloor Co. name and logo belong to The3rdFloor Co. and aren't covered by the MIT licence.
 
 ## Built by

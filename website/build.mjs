@@ -2,11 +2,14 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 const out = 'website/dist';
+// The website's GoatCounter code: the first part of its goatcounter.com address.
+const counter = 'jatin-pal';
 rmSync(out, { recursive: true, force: true });
 mkdirSync(`${out}/download`, { recursive: true });
 const copy = (from, to) => cpSync(from, `${out}/${to}`, { recursive: true });
 copy('website/style.css', 'style.css'); copy('website/main.js', 'main.js'); copy('website/motion.js', 'motion.js');
-copy('website/images', 'images');
+copy('website/images', 'images'); copy('website/admin', 'admin');
+copy('website/goatcounter.js', 'vendor/goatcounter.js');
 copy('brand/tokens.css', 'tokens.css'); copy('brand/logo/icon.svg', 'images/icon.svg');
 for (const f of ['archivo-latin-wdth-normal.woff2', 'anek-devanagari-devanagari-wght-normal.woff2', 'LICENSE.txt']) copy(`app/ui/fonts/${f}`, `fonts/${f}`);
 for (const f of ['gsap.min.js', 'ScrollTrigger.min.js']) copy(`node_modules/gsap/dist/${f}`, `vendor/${f}`);
@@ -45,10 +48,10 @@ const draw = (each, few) => {
   return lines.join('');
 };
 const fill = {
-  WORD: word, CASE: draw(4), TRY: draw(2, true), VERSION: version, FILE: `download/${name}`,
+  WORD: word, CASE: draw(4), TRY: draw(2, true), VERSION: version, FILE: `download/${name}`, COUNTER: counter,
   SIZE: (installer.length / 1e6).toFixed(1), SHA: createHash('sha256').update(installer).digest('hex'),
 };
-writeFileSync(`${out}/index.html`, readFileSync('website/index.html', 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => {
+for (const page of ['index.html', 'admin/index.html']) writeFileSync(`${out}/${page}`, readFileSync(`website/${page}`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => {
   if (!(key in fill)) throw new Error(`nothing to put in {{${key}}}`);
   return fill[key];
 }));

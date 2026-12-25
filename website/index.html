@@ -31,7 +31,7 @@
           <h1 id="title">Downloads that land neatly.</h1>
           <div>
             <p>Neatfall is a free Windows app. It moves every finished download into the right folder, straight away.</p>
-            <a class="button" href="{{FILE}}" download>Download for Windows</a>
+            <a class="button" href="{{FILE}}" download data-goatcounter-click="download-top" data-goatcounter-title="Download button, top">Download for Windows</a>
           </div>
         </div>
       </div>
@@ -103,6 +103,7 @@
         <details><summary>Will “Show in folder” still work in my browser?</summary><p>Usually not, because the file has already moved. Click its name in Neatfall instead, and the right folder opens with the file selected. You can also set a wait in Settings.</p></details>
         <details><summary>How do I stop it?</summary><p>Pause it from the window or the tray icon, or quit it from the tray. Uninstall it like any other Windows app. Your sorted files stay where they are.</p></details>
         <details><summary>Is there a Mac or phone version?</summary><p>Not now. Neatfall is for Windows.</p></details>
+        <details><summary>Does this website count visitors?</summary><p>Yes, without cookies and without knowing who you are. <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> counts visits and clicks on the download buttons. The Neatfall app itself sends nothing.</p></details>
       </div>
     </section>
 
@@ -110,7 +111,7 @@
       <div class="say">
         <h2 id="get-title">Clear your Downloads today</h2>
         <div>
-          <a class="button" href="{{FILE}}" download>Download for Windows</a>
+          <a class="button" href="{{FILE}}" download data-goatcounter-click="download-bottom" data-goatcounter-title="Download button, bottom">Download for Windows</a>
           <p>Version {{VERSION}}, {{SIZE}} MB, for 64-bit Windows. Free and open source: <a href="https://github.com/jatinpal548/Neatfall">see the code on GitHub</a>.</p>
           <p class="sum">SHA-256: {{SHA}}</p>
         </div>
@@ -128,5 +129,6 @@
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="types.js" defer></script>
   <script src="main.js" defer></script>
+  <script src="vendor/goatcounter.js" data-goatcounter="https://{{COUNTER}}.goatcounter.com/count" defer></script>
 </body>
 </html>

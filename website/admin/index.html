@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://*.goatcounter.com https://api.github.com; form-action 'none'; base-uri 'none'">
+  <title>Neatfall numbers</title>
+  <link rel="icon" href="../images/icon.svg">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="../images/icon.svg" width="32" height="32" alt="">Neatfall numbers</a>
+    <div class="tools" id="tools" hidden>
+      <div class="ranges" role="group" aria-label="Period">
+        <button type="button" data-days="7">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="90">90 days</button>
+      </div>
+      <button type="button" id="refresh">Refresh</button>
+      <button type="button" id="leave">Disconnect</button>
+    </div>
+  </header>
+
+  <main id="connect" hidden>
+    <div>
+      <h1>Connect your counter</h1>
+      <p>GoatCounter does the counting. This page reads the numbers from it and shows them here.</p>
+      <ol>
+        <li>Create a free account at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noreferrer">goatcounter.com</a> and confirm your email.</li>
+        <li>There, open the menu with your name, choose API, and make a new key.</li>
+        <li>Allow only “Read statistics”, then paste the key here.</li>
+      </ol>
+    </div>
+    <form id="form">
+      <label for="code">Your GoatCounter code</label>
+      <div class="code"><input id="code" name="code" value="{{COUNTER}}" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="code-end"><span id="code-end">.goatcounter.com</span></div>
+      <label for="key">API key</label>
+      <input id="key" name="key" type="password" autocomplete="off" required aria-describedby="key-note">
+      <p id="key-note">The key is kept in this browser only and sent only to GoatCounter. Don’t connect on a shared computer.</p>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="buttons"><button class="main" id="go">Show my numbers</button><button type="button" id="sample">See an example</button></div>
+    </form>
+  </main>
+
+  <main id="numbers" hidden>
+    <p class="example" id="example" hidden><b>Example numbers.</b> None of these are real. <button type="button" id="real">Connect your counter</button></p>
+    <p class="error" id="error" role="alert"></p>
+    <section class="top" aria-live="polite">
+      <div><h1 id="finding">Loading…</h1><p id="compare"></p></div>
+      <dl>
+        <div><dt>Visits</dt><dd id="visits">–</dd></div>
+        <div class="red"><dt>Download clicks</dt><dd id="clicks">–</dd></div>
+      </dl>
+    </section>
+    <div class="case">
+      <section class="days"><h2>Day by day</h2><p class="read" id="read"></p><div class="chart" id="chart" aria-hidden="true"></div>
+        <div class="hidden"><table><caption>Visits and download clicks by day</caption><thead><tr><th>Day</th><th>Visits</th><th>Download clicks</th></tr></thead><tbody id="table"></tbody></table></div></section>
+      <section><h2>Where they came from</h2><ol class="rows" id="sources"></ol></section>
+      <section><h2>Countries</h2><ol class="rows" id="places"></ol></section>
+      <section><h2>What they were using</h2><ol class="rows" id="systems"></ol><p class="note" id="systems-note"></p></section>
+      <section><h2>Downloads from GitHub</h2><ol class="rows" id="github"></ol><p class="note" id="github-note"></p></section>
+    </div>
+    <p class="foot">How many people use Neatfall every day isn’t known, because the app never goes online. A click also isn’t always an install. Visits are people counted once in a few hours, and some ad blockers hide them. <span id="when"></span></p>
+  </main>
+  <noscript>This page needs JavaScript to read the numbers.</noscript>
+</body>
+</html>
