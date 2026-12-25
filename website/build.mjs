@@ -54,5 +54,9 @@ const fill = {
 for (const page of ['index.html', 'admin/index.html']) writeFileSync(`${out}/${page}`, readFileSync(`website/${page}`, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => {
   if (!(key in fill)) throw new Error(`nothing to put in {{${key}}}`);
   return fill[key];
+}).replace(/(src|href)="([\w./]+\.(?:js|css))"/g, (_, name, file) => {
+  // A changed file gets a new address, so browsers never mix an old one with a new page.
+  const folder = page.includes('/') ? 'admin/' : '';
+  return `${name}="${file}?v=${createHash('sha256').update(readFileSync(`${out}/${folder}${file}`)).digest('hex').slice(0, 8)}"`;
 }));
 console.log(`website/dist: ${readdirSync(out).length} items, installer ${version}`);
