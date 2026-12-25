@@ -7,11 +7,15 @@
 sorts your finished downloads into folders: Installers, Images, Videos, Audio,
 Documents, Archives, Code and Other.
 
+<img src="brand/screen-welcome.png" alt="Neatfall's preview: 12 files, the folder each one will go to, and one file unticked" width="560">
+
 **[Download it from the website](https://jatinpal548.github.io/Neatfall/)** or from
 [Releases](https://github.com/jatinpal548/Neatfall/releases/latest). It needs 64-bit Windows.
 
 The installer isn't signed yet, so Windows may warn about an unknown publisher.
-GitHub builds it from this code, and the website shows its SHA-256 code.
+GitHub builds it from this code, and the website shows its SHA-256 code. On
+December 25, 2026, 3 of 70 scanners on VirusTotal flagged the 0.2.0 installer
+(Arctic Wolf, SecureAge and Trapmine). We believe these are false alarms.
 
 - **Straight away.** Files are sorted as soon as they finish downloading.
 - **See it first.** Nothing moves until you agree to a preview.
@@ -22,6 +26,8 @@ GitHub builds it from this code, and the website shows its SHA-256 code.
 
 You can change the folders, file types and waiting time in Settings, or send files
 to a folder by words in their name.
+
+Tried it? [Tell us what to fix or add](https://github.com/jatinpal548/Neatfall/issues/new).
 
 ## Build it yourself
 
